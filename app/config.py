@@ -1,10 +1,11 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
+import os
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
 
     openai_api_key: str = ""
+    openai_base_url: str = ""
     llm_model_answer: str = "gpt-4o"
     llm_model_grader: str = "gpt-4o-mini"
     embedding_model: str = "text-embedding-3-small"
@@ -75,3 +76,5 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+if settings.openai_base_url:
+    os.environ["OPENAI_BASE_URL"] = settings.openai_base_url

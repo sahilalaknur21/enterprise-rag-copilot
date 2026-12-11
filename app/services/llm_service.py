@@ -3,7 +3,11 @@ from openai import OpenAI
 from app.config import settings
 
 
-openai_client = OpenAI(api_key=settings.openai_api_key)
+openai_client = OpenAI(
+    api_key=settings.llm_api_key or settings.openai_api_key,
+    base_url=settings.llm_base_url or settings.openai_base_url or None,
+)
+
 
 
 def generate(system_prompt: str, user_message: str, model: str | None = None, temperature: float = 0.0) -> dict:

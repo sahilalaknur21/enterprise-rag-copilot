@@ -1,0 +1,105 @@
+[
+  {
+    "id": "q01_control_plane",
+    "question": "What are the main control plane components of a Kubernetes cluster and what does each component do?",
+    "demonstrates_feature": "baseline_dense",
+    "intent": "rag",
+    "golden_sources": [
+      "concepts__overview__components.pdf"
+    ],
+    "reference_answer": "The Kubernetes control plane consists of kube-apiserver (exposes the Kubernetes API), etcd (consistent key-value store for all cluster data), kube-scheduler (assigns newly created pods to nodes), kube-controller-manager (runs controller processes such as node, job, and endpoint controllers), and optionally cloud-controller-manager (links the cluster to a cloud provider's API)."
+  },
+  {
+    "id": "q02_deployment_vs_statefulset",
+    "question": "What is the difference between a Deployment and a StatefulSet in Kubernetes, and when should you use a StatefulSet?",
+    "demonstrates_feature": "baseline_dense",
+    "intent": "rag",
+    "golden_sources": [
+      "concepts__workloads__controllers__statefulset.docx",
+      "concepts__workloads__controllers__deployment.txt"
+    ],
+    "reference_answer": "Deployments manage stateless replicated Pods that are interchangeable, whereas StatefulSets manage stateful applications requiring stable, unique network identifiers, stable persistent storage per Pod, and ordered, graceful deployment, scaling, and rolling updates."
+  },
+  {
+    "id": "q03_probes_thresholds",
+    "question": "In Kubernetes Pod probes, how do livenessProbe, readinessProbe, and startupProbe differ, and what does failureThreshold control?",
+    "demonstrates_feature": "hybrid_rrf",
+    "intent": "rag",
+    "golden_sources": [
+      "tasks__configure-pod-container__configure-liveness-readiness-startup-probes.docx"
+    ],
+    "reference_answer": "livenessProbe checks if a container is alive and restarts it on failure; readinessProbe checks if a container is ready to accept traffic and removes it from Service endpoints on failure; startupProbe protects slow-starting containers by disabling liveness and readiness checks until startup succeeds. failureThreshold sets the number of consecutive failures before kubelet considers the probe failed."
+  },
+  {
+    "id": "q04_resource_quota_fields",
+    "question": "How do you configure a ResourceQuota to enforce requests.cpu, limits.cpu, requests.memory, and limits.memory within a namespace?",
+    "demonstrates_feature": "hybrid_rrf",
+    "intent": "rag",
+    "golden_sources": [
+      "tasks__administer-cluster__manage-resources__quota-memory-cpu-namespace.txt",
+      "concepts__policy__resource-quotas.txt"
+    ],
+    "reference_answer": "Create a ResourceQuota object in the target namespace specifying hard limits under spec.hard for requests.cpu, limits.cpu, requests.memory, and limits.memory. Once enabled, every container created in that namespace must specify CPU and memory requests and limits, or the Pod is rejected (unless defaults are supplied by a LimitRange)."
+  },
+  {
+    "id": "q05_secret_vs_configmap",
+    "question": "How does Kubernetes handle storing sensitive data in Secrets versus non-confidential configuration in ConfigMaps, and what are the encoding or size considerations?",
+    "demonstrates_feature": "reranker",
+    "intent": "rag",
+    "golden_sources": [
+      "concepts__configuration__secret.txt",
+      "concepts__configuration__configmap.html"
+    ],
+    "reference_answer": "ConfigMaps store non-confidential key-value configuration data (up to 1 MiB) in plain text, whereas Secrets store small amounts of sensitive data such as passwords, tokens, or keys (base64-encoded in manifests, not encrypted by default unless encryption at rest is configured in etcd, and limited to 1 MiB)."
+  },
+  {
+    "id": "q06_network_policies",
+    "question": "How do Kubernetes NetworkPolicies control pod-to-pod ingress and egress traffic, and what happens when no NetworkPolicy selects a pod?",
+    "demonstrates_feature": "reranker",
+    "intent": "rag",
+    "golden_sources": [
+      "concepts__services-networking__network-policies.html"
+    ],
+    "reference_answer": "NetworkPolicies use podSelector, namespaceSelector, and ipBlock rules to allow specific ingress and egress traffic at the IP/port level (enforced by a CNI plugin). By default pods are non-isolated and accept all traffic; once any NetworkPolicy selects a pod for ingress or egress, traffic in that direction is denied unless explicitly allowed by at least one policy."
+  },
+  {
+    "id": "q07_crag_latest_k8s_release",
+    "question": "What is the latest stable Kubernetes minor release version available today and what major feature was highlighted in it?",
+    "demonstrates_feature": "crag_tavily",
+    "intent": "rag",
+    "golden_sources": [],
+    "reference_answer": "This requires current external web knowledge beyond the static local corpus; the system should detect insufficient local context via CRAG and use Tavily web search to report the current latest stable Kubernetes minor release and a highlighted feature."
+  },
+  {
+    "id": "q08_crag_gateway_vs_ingress",
+    "question": "How does the modern Kubernetes Gateway API compare to the traditional Ingress API, and why is Gateway API recommended for new deployments?",
+    "demonstrates_feature": "crag_tavily",
+    "intent": "rag",
+    "golden_sources": [
+      "concepts__services-networking__ingress.docx"
+    ],
+    "reference_answer": "Ingress provides basic HTTP/HTTPS routing via a single resource that often relies on controller-specific annotations, whereas Gateway API is role-oriented (GatewayClass, Gateway, HTTPRoute/TCPRoute), supports L4/L7 protocols natively, traffic splitting, and cross-namespace routing without vendor-specific annotation sprawl."
+  },
+  {
+    "id": "q09_rbac_least_privilege",
+    "question": "What RBAC good practices should cluster administrators follow to enforce least privilege, avoid wildcard permissions, and secure ServiceAccounts?",
+    "demonstrates_feature": "hyde_self_reflection",
+    "intent": "rag",
+    "golden_sources": [
+      "concepts__security__rbac-good-practices.pdf",
+      "reference__kubernetes-api__authentication-resources__service-account-v1.docx"
+    ],
+    "reference_answer": "Prefer namespace-scoped Roles and RoleBindings over ClusterRoles, grant the minimum required verbs and resources without wildcard (*) rules, avoid granting broad access to Secrets or escalating verbs like escalate/bind/impersonate, use dedicated per-workload ServiceAccounts instead of the default ServiceAccount, and disable automountServiceAccountToken when API access is unnecessary."
+  },
+  {
+    "id": "q10_scheduler_and_storageclass",
+    "question": "How does kube-scheduler decide which node to place a pod on during filtering and scoring, and how do StorageClasses dynamically provision persistent volumes?",
+    "demonstrates_feature": "hyde_self_reflection",
+    "intent": "rag",
+    "golden_sources": [
+      "concepts__scheduling-eviction__kube-scheduler.pdf",
+      "concepts__storage__storage-classes.docx"
+    ],
+    "reference_answer": "kube-scheduler runs a two-step cycle: Filtering finds feasible nodes that satisfy pod requirements (resources, taints/tolerations, affinity), and Scoring ranks feasible nodes to pick the highest-scoring node for binding. StorageClasses define storage profiles (provisioner, parameters, reclaimPolicy, volumeBindingMode) so that when a PersistentVolumeClaim references a StorageClass, the provisioner dynamically creates and binds a matching PersistentVolume."
+  }
+]

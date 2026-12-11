@@ -6,6 +6,13 @@ class Settings(BaseSettings):
 
     openai_api_key: str = ""
     openai_base_url: str = ""
+    groq_api_key: str = ""
+    judge_base_url: str = "https://api.groq.com/openai/v1"
+    judge_model: str = "openai/gpt-oss-120b"
+    llm_api_key: str = ""
+    llm_base_url: str = ""
+
+
     llm_model_answer: str = "gpt-4o"
     llm_model_grader: str = "gpt-4o-mini"
     embedding_model: str = "text-embedding-3-small"

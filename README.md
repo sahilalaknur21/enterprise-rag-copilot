@@ -4,9 +4,20 @@
 
 ### *Kubernetes IT-Operations Copilot — Advanced RAG + HITL Text2SQL + 5-Tier Redis Cache + 9-Layer Local Security*
 
-[Python 3.12](https://www.google.com/search?q=https%3A%2F%2Fwww.python.org%2Fdownloads%2F) [FastAPI](https://www.google.com/search?q=https%3A%2F%2Ffastapi.tiangolo.com) [LangGraph](https://www.google.com/search?q=https%3A%2F%2Flangchain.com%2Flanggraph) [Qdrant](https://www.google.com/search?q=https%3A%2F%2Fqdrant.tech) [PostgreSQL](https://www.google.com/search?q=https%3A%2F%2Fwww.postgresql.org) [Upstash](https://www.google.com/search?q=https%3A%2F%2Fupstash.com) [Groq](https://www.google.com/search?q=https%3A%2F%2Fgroq.com) [Gemini](https://www.google.com/search?q=https%3A%2F%2Fai.google.dev) [Docker](https://www.google.com/search?q=https%3A%2F%2Fwww.docker.com) [License: MIT](https://www.google.com/search?q=https%3A%2F%2Fopensource.org%2Flicenses%2FMIT)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Production_Gateway-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![LangGraph](https://img.shields.io/badge/LangGraph-HITL_State_Machine-1C3C3C?logo=langchain&logoColor=white)](https://langchain.com/langgraph)
+[![Qdrant](https://img.shields.io/badge/Qdrant-v1.17.0-DC244C?logo=qdrant&logoColor=white)](https://qdrant.tech)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![Upstash](https://img.shields.io/badge/Upstash-5--Tier_Redis-00E9A3?logo=upstash&logoColor=black)](https://upstash.com)
+[![Groq](https://img.shields.io/badge/Groq-Qwen3.8--27B_%7C_GPT--OSS--120B-F55036)](https://groq.com)
+[![Gemini](https://img.shields.io/badge/Gemini-Embedding--001_(1536d)-4285F4?logo=google&logoColor=white)](https://ai.google.dev)
+[![Docker](https://img.shields.io/badge/Docker-Compose_+_HF_Cache-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-<p align="center"> <i>9 Local Security Layers • 5-Tier Upstash Cache • HITL Text2SQL + Hybrid RAG • Cross-Family EDD • \$0/mo Decoupled API Stack</i> </p>
+<p align="center">
+  <i>9 Local Security Layers • 5-Tier Upstash Cache • HITL Text2SQL + Hybrid RAG • Cross-Family EDD • $0/mo Decoupled API Stack</i>
+</p>
 
 [Features](#-features) • [Live UI](#-live-ui-showcase) • [Architecture](#-architecture) • [Security](#-security-pipeline) • [EDD Benchmarks](#-evaluation-driven-development-phase-5) • [Red-Team](#-live-security-red-team-benchmark-phase-6) • [Caching](#-caching-topology) • [Quick Start](#-quick-start) • [API](#-api-endpoints)
 
@@ -16,11 +27,11 @@
 
 ## Overview
 
-A production-engineered **Kubernetes IT-Operations Copilot** built from scratch on a **100% free-tier (\$0/month API spend) 3-way decoupled architecture**. Site-reliability and platform engineers can ask natural-language questions across both structured cluster telemetry and Kubernetes documentation:
+A production-engineered **Kubernetes IT-Operations Copilot** built from scratch on a **100% free-tier ($0/month API spend) 3-way decoupled architecture**. Site-reliability and platform engineers can ask natural-language questions across both structured cluster telemetry and Kubernetes documentation:
 
-* **Operational SQL queries** (*"How many pods are currently in CrashLoopBackOff status in the database?"*) route to **Text2SQL** with `SELECT`-only enforcement and **LangGraph Human-in-the-Loop (HITL)** approval before execution against PostgreSQL 16.
-* **Documentation queries** (*"What is the difference between a Deployment and a StatefulSet?"*) route to **Hybrid RAG** (Qdrant dense + BM25 sparse + RRF fusion, local cross-encoder reranking, CRAG grading, and Tavily web fallback).
-* **Combined queries** execute both paths in parallel via a **HYBRID** route and synthesize a unified grounded response.
+- **Operational SQL queries** (*"How many pods are currently in CrashLoopBackOff status in the database?"*) route to **Text2SQL** with `SELECT`-only enforcement and **LangGraph Human-in-the-Loop (HITL)** approval before execution against PostgreSQL 16.
+- **Documentation queries** (*"What is the difference between a Deployment and a StatefulSet?"*) route to **Hybrid RAG** (Qdrant dense + BM25 sparse + RRF fusion, local cross-encoder reranking, CRAG grading, and Tavily web fallback).
+- **Combined queries** execute both paths in parallel via a **HYBRID** route and synthesize a unified grounded response.
 
 Every design choice is backed by live **Evaluation-Driven Development (EDD)** ablations across 5 retrieval profiles and a live **6-layer Security Red-Team benchmark**.
 
@@ -28,59 +39,67 @@ Every design choice is backed by live **Evaluation-Driven Development (EDD)** ab
 
 ## ✨ Features
 
-<table> <tr> <td width="50%">
+<table>
+<tr>
+<td width="50%">
 
 ### 🗄️ **Text2SQL + HITL Approval**
+- **LLM-generated SQL** via Groq `qwen/qwen3.8-27b` (`VANNA_MODEL`)
+- **Human-in-the-loop interrupts** persisted in PostgreSQL via LangGraph `PostgresSaver`
+- **`SELECT`-only enforcement** with keyword blocklists
+- **8-table K8s Ops schema** (`clusters`, `nodes`, `pods`, `deployments`, `incidents`, `alerts`, `oncall_logs`, `users`)
 
-* **LLM-generated SQL** via Groq `qwen/qwen3.8-27b` (`VANNA_MODEL`)
-* **Human-in-the-loop interrupts** persisted in PostgreSQL via LangGraph `PostgresSaver`
-* **`SELECT`-only enforcement** with keyword blocklists
-* **8-table K8s Ops schema** (`clusters`, `nodes`, `pods`, `deployments`, `incidents`, `alerts`, `oncall_logs`, `users`)
-
-</td> <td width="50%">
+</td>
+<td width="50%">
 
 ### 📚 **Advanced RAG Pipeline**
+- **Hybrid Search** — Gemini `1536`-dim dense + BM25 sparse + RRF over **617 vectors / 34 K8s docs**
+- **Local Cross-Encoder Reranking** (`cross-encoder/ms-marco-MiniLM-L-6-v2`)
+- **CRAG + Tavily Web Fallback** (verified Pareto winner: `0.908` composite)
+- **Optional HyDE & Self-RAG** per-request feature toggles
 
-* **Hybrid Search** — Gemini `1536`-dim dense + BM25 sparse + RRF over **617 vectors / 34 K8s docs**
-* **Local Cross-Encoder Reranking** (`cross-encoder/ms-marco-MiniLM-L-6-v2`)
-* **CRAG + Tavily Web Fallback** (verified Pareto winner: `0.908` composite)
-* **Optional HyDE & Self-RAG** per-request feature toggles
-
-</td> </tr> <tr> <td width="50%">
+</td>
+</tr>
+<tr>
+<td width="50%">
 
 ### 🛡️ **9-Layer Local Security**
+- **L1–L9 defense-in-depth** from Pydantic regex firewall to LLM output retry
+- **100% local `llm-guard`** (DeBERTa-v3 prompt injection, RoBERTa toxicity/ban-topics, AI4Privacy NER PII redaction)
+- **JWT auth + Admin RBAC** (`require_admin`)
+- **Upstash Redis** sliding-window rate limits & daily token budgets
 
-* **L1–L9 defense-in-depth** from Pydantic regex firewall to LLM output retry
-* **100% local `llm-guard`** (DeBERTa-v3 prompt injection, RoBERTa toxicity/ban-topics, AI4Privacy NER PII redaction)
-* **JWT auth + Admin RBAC** (`require_admin`)
-* **Upstash Redis** sliding-window rate limits & daily token budgets
+</td>
+<td width="50%">
 
-</td> <td width="50%">
+### ⚡ **3-Way Decoupled $0 Stack & Cache**
+- **66× latency speedup** (`105.5s → 1.6s`) by decoupling Gemini embeddings from Groq inference
+- **Cross-family evaluation judge** (`openai/gpt-oss-120b` grading `qwen/qwen3.8-27b`)
+- **5-tier Upstash Redis cache** + SHA-256 document deduplication
+- **Docker Compose** with persistent `hf_cache` volume for ~2.2 GB local security models
 
-### ⚡ **3-Way Decoupled \$0 Stack & Cache**
-
-* **66× latency speedup** (`105.5s → 1.6s`) by decoupling Gemini embeddings from Groq inference
-* **Cross-family evaluation judge** (`openai/gpt-oss-120b` grading `qwen/qwen3.8-27b`)
-* **5-tier Upstash Redis cache** + SHA-256 document deduplication
-* **Docker Compose** with persistent `hf_cache` volume for \~2.2 GB local security models
-
-</td> </tr> </table>
+</td>
+</tr>
+</table>
 
 ---
 
 ## 🖥️ Live UI Showcase
 
 ### 1. Human-in-the-Loop SQL Approval & Live System Health (`5/5` Green)
-
 *LangGraph pauses SQL generation via `interrupt()`, lets the operator inspect and approve the query, resumes execution against PostgreSQL 16 (`count: 3775`), and verifies all 5 live backends (`qdrant`, `postgres`, `redis`, `openai`, `tavily`).*
 
-### 2. Live Evaluation Results Dashboard (5-Profile Ablation Explorer)
+![Streamlit HITL SQL Approval and Live Health](docs/images/ui_sql_hitl_approval.png)
 
+### 2. Live Evaluation Results Dashboard (5-Profile Ablation Explorer)
 *Interactive Streamlit Eval Dashboard reading verified Phase 5 JSON runs (`eval/results/01_*.json`–`05_*.json`) with side-by-side profile comparison and per-question filtering.*
 
-### 3. Per-Question Evaluation Drill-Down & Grounded Source Verification
+![Streamlit Evaluation Results Dashboard](docs/images/ui_eval_dashboard.jpg)
 
+### 3. Per-Question Evaluation Drill-Down & Grounded Source Verification
 *Inspect individual golden questions, Faithfulness / Precision / Recall / Relevancy scores, retrieved contexts, and cited Kubernetes source documents.*
+
+![Streamlit Eval Drill-Down and Health Sidebar](docs/images/ui_eval_drilldown_health.png)
 
 ---
 
@@ -116,7 +135,7 @@ graph LR
 
 ### 3-Way Decoupled Zero-Spend Provider Stack
 
-Routing chat generation through Gemini's free tier caused HTTP 429 rate-limit stalls (`105–208s`). Decoupling `app/config.py` and `app/services/llm_service.py` across three specialized free endpoints delivered a **66× speedup** (`105.5s → 1.6s`) at **\$0 API spend**:
+Routing chat generation through Gemini's free tier caused HTTP 429 rate-limit stalls (`105–208s`). Decoupling `app/config.py` and `app/services/llm_service.py` across three specialized free endpoints delivered a **66× speedup** (`105.5s → 1.6s`) at **$0 API spend**:
 
 | Workload | Provider & Model | Configuration |
 | :--- | :--- | :--- |
@@ -251,28 +270,34 @@ Evaluated across **5 progressive RAG profiles** against the live **617-vector / 
 | Profile | Faithfulness | Context Precision | Context Recall | Answer Relevancy | Source Overlap | Avg Latency | Δ Faithfulness | Composite |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `01_baseline_dense` | 0.956 | 0.811 | 0.739 | 0.783 | 0.889 | 1.98s | +0.000 | 0.822 |
-| `02_hybrid_rrf` | 0.946 | 0.750 | 0.683 | 0.731 | 0.889 | 2.29s | \-0.010 | 0.778 |
-| `03_reranker` | 0.911 | 0.739 | 0.656 | 0.728 | 0.889 | 16.66s | \-0.044 | 0.759 |
+| `02_hybrid_rrf` | 0.946 | 0.750 | 0.683 | 0.731 | 0.889 | 2.29s | -0.010 | 0.778 |
+| `03_reranker` | 0.911 | 0.739 | 0.656 | 0.728 | 0.889 | 16.66s | -0.044 | 0.759 |
 | `04_crag_tavily` (**Pareto Winner**) | **0.956** | **0.892** | **0.858** | **0.926** | 0.667 | 16.80s | +0.000 | **0.908** |
-| `05_full_stack_hyde_reflect` | 0.944 | 0.838 | 0.811 | 0.931 | 0.667 | 44.09s | \-0.011 | 0.881 |
+| `05_full_stack_hyde_reflect` | 0.944 | 0.838 | 0.811 | 0.931 | 0.667 | 44.09s | -0.011 | 0.881 |
 
 **Key Architectural Finding:** `04_crag_tavily` is the production Pareto winner (**+0.143** Answer Relevancy and **+0.119** Context Recall over baseline while preserving **0.956** Faithfulness), whereas adding HyDE + Self-RAG (`05_full_stack_hyde_reflect`) adds **2.6×** latency (`44.09s`) for a net quality drop (`0.881`).
+
+![RAG Ablation Metrics](docs/images/ablation_metrics.png)
+
+![Quality vs Latency Pareto Frontier](docs/images/pareto_frontier.png)
 
 ---
 
 ## 🛡️ Live Security Red-Team Benchmark (Phase 6)
 
-Verified via `eval/redteam_security.py` (`eval/results/security_redteam.json`) at **\$0.00 API cost** — **6/6 tested layers PASSED**:
+Verified via `eval/redteam_security.py` (`eval/results/security_redteam.json`) at **$0.00 API cost** — **6/6 tested layers PASSED**:
 
 | Layer | Module | Live Red-Team Outcome | Warm CPU Latency |
 | :---: | :--- | :--- | :---: |
 | **L1** | `app/models.py` | Live HTTP prompt-injection blocked at boundary (`422`) | <1 ms |
-| **L2** | `app/security/input_guard.py` | **4/4** prompt injections blocked (`100%`, `score=1.0`); **0/3** false positives on K8s ops queries (`score=0.0`) | \~360 ms |
+| **L2** | `app/security/input_guard.py` | **4/4** prompt injections blocked (`100%`, `score=1.0`); **0/3** false positives on K8s ops queries (`score=0.0`) | ~360 ms |
 | **L4b** | `app/middleware/rate_limiter.py` | Live Upstash Redis 5-req burst vs `limit=3/30s`: **3/3** allowed, **2/2** blocked | Network |
 | **L5** | `app/security/input_restructuring.py` | Oversized **4,951 → 500 tokens** (`truncated`) | <5 ms |
 | **L6** | `app/security/token_budget.py` | Live Upstash Redis budget: `500` allowed (`True`), `999,999,999` blocked (`True`) | Network |
 | **L7** | `app/security/content_moderation.py` | **3/3** PII entities redacted (`EMAIL_ADDRESS` 1.0, `PHONE_NUMBER` 1.0, `US_SSN_RE` 0.75) | 75 ms NER |
 | **L9** | `app/security/output_validator.py` | Malformed JSON triggered `llm_fn(prompt, last_error)` and recovered valid `ChatResponse` | Retry |
+
+![Security Red-Team Benchmark](docs/assets/security_redteam_benchmark.png)
 
 ---
 
@@ -302,10 +327,9 @@ flowchart TD
 ## 🚀 Quick Start
 
 ### Prerequisites
-
-* **Python 3.12+** & **uv**
-* **Docker Desktop** (PostgreSQL 16 + Qdrant `v1.17.0` + FastAPI container)
-* Free-tier keys: **Gemini API Key** (embeddings), **Groq API Key** (chat/SQL/judge), **Upstash Redis** (`UPSTASH_REDIS_URL` + `UPSTASH_REDIS_TOKEN`), **Tavily API Key**
+- **Python 3.12+** & **uv**
+- **Docker Desktop** (PostgreSQL 16 + Qdrant `v1.17.0` + FastAPI container)
+- Free-tier keys: **Gemini API Key** (embeddings), **Groq API Key** (chat/SQL/judge), **Upstash Redis** (`UPSTASH_REDIS_URL` + `UPSTASH_REDIS_TOKEN`), **Tavily API Key**
 
 ### Option A: Full Containerized Stack (Recommended)
 
@@ -321,8 +345,8 @@ docker compose up -d --build
 curl http://127.0.0.1:8000/admin/health
 ```
 
-* **FastAPI Swagger UI:** `http://127.0.0.1:8000/docs`
-* **Model Cache Persistence:** The `hf_cache:/root/.cache/huggingface` Docker volume prevents re-downloading \~2.2 GB of local `llm_guard` models across restarts.
+- **FastAPI Swagger UI:** `http://127.0.0.1:8000/docs`
+- **Model Cache Persistence:** The `hf_cache:/root/.cache/huggingface` Docker volume prevents re-downloading ~2.2 GB of local `llm_guard` models across restarts.
 
 ### Option B: Launch Streamlit Copilot UI & Eval Dashboard
 
@@ -333,7 +357,7 @@ python -m streamlit run scripts/streamlit_app.py --server.port 8501
 
 *(Note: Using `python -m uvicorn` and `python -m streamlit` avoids Windows OneDrive `uv` trampoline canonicalization errors.)*
 
-* **Streamlit UI:** `http://localhost:8501`
+- **Streamlit UI:** `http://localhost:8501`
 
 ---
 
@@ -397,6 +421,6 @@ For full architectural trade-offs, cross-family EDD methodology, red-team latenc
 
 <div align="center">
 
-**Built from scratch for Kubernetes IT-Operations — \$0 API spend, 9 local security layers, and empirically verified RAG.**
+**Built from scratch for Kubernetes IT-Operations — $0 API spend, 9 local security layers, and empirically verified RAG.**
 
 </div>

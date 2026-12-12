@@ -1,9 +1,12 @@
 <div align="center">
 
 <img src="docs/images/hero_banner.png" width="100%" alt="Enterprise RAG Copilot (ADV RAG)" />
+<p align="center">
+  <a href="https://enterprise-rag-copilot-n7r57uozm5ukcutpxywnte.streamlit.app/"><img src="https://img.shields.io/badge/Live_Demo-Streamlit_UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Copilot UI" /></a>
+  <a href="https://enterprise-rag-copilot-1iys.onrender.com/docs"><img src="https://img.shields.io/badge/Live_API-Swagger_Docs-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="Live API Docs" /></a>
+</p>
 
-[[https://img.shields.io/badge/Live_Demo-Streamlit_UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white]](https://enterprise-rag-copilot-n7r57uozm5ukcutpxywnte.streamlit.app/)
-[[https://img.shields.io/badge/Live_API-Swagger_Docs-009688?style=for-the-badge&logo=fastapi&logoColor=white]](https://enterprise-rag-copilot-1iys.onrender.com/docs)
+
 
 
 
@@ -21,7 +24,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 <p align="center">
-  <i>9 Local Security Layers • 5-Tier Upstash Cache • HITL Text2SQL + Hybrid RAG • Cross-Family EDD • $0/mo Decoupled API Stack</i>
+  <i>9 Local Security Layers • 5-Tier Upstash Cache • HITL Text2SQL + Hybrid RAG • Cross-Family EDD • Multi-Provider Decoupled Architecture</i>
 </p>
 
 [Features](#-features) • [Live UI](#-live-ui-showcase) • [Architecture](#-architecture) • [Security](#-security-pipeline) • [EDD Benchmarks](#-evaluation-driven-development-phase-5) • [Red-Team](#-live-security-red-team-benchmark-phase-6) • [Caching](#-caching-topology) • [Quick Start](#-quick-start) • [API](#-api-endpoints)

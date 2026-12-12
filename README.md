@@ -434,6 +434,9 @@ For full architectural trade-offs, cross-family EDD methodology, red-team latenc
 
 <div align="center">
 
-**Built from scratch for Kubernetes IT-Operations — $0 API spend, 9 local security layers, and empirically verified RAG.**
+**Engineered for reliable AI operations — grounded retrieval, human-approved data access, and measurable defense-in-depth.**
+
+*Open to collaborating on ambitious AI systems, production agentic/RAG engineering, or extending this architecture — feel free to open an issue, submit a PR, or reach out.*
 
 </div>
+

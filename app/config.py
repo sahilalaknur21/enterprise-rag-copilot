@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     embedding_model: str = "text-embedding-3-small"
 
     qdrant_url: str = "http://localhost:6333"
+    qdrant_api_key: str = ""
     qdrant_collection: str = "documents"
 
     database_url: str = "postgresql://postgres:postgres@localhost:5432/adv_rag"

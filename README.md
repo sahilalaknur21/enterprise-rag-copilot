@@ -1,6 +1,7 @@
 <div align="center">
 
-# Enterprise RAG Copilot (`ADV RAG`)
+<img src="docs/images/hero_banner.png" width="100%" alt="Enterprise RAG Copilot (ADV RAG)" />
+
 
 ### *Kubernetes IT-Operations Copilot — Advanced RAG + HITL Text2SQL + 5-Tier Redis Cache + 9-Layer Local Security*
 
@@ -27,13 +28,25 @@
 
 ## Overview
 
-A production-engineered **Kubernetes IT-Operations Copilot** built from scratch on a **100% free-tier ($0/month API spend) 3-way decoupled architecture**. Site-reliability and platform engineers can ask natural-language questions across both structured cluster telemetry and Kubernetes documentation:
+### The Problem
+During system outages and daily operations, engineering teams are forced to switch between two disconnected sources of truth: **live operational databases** (tracking active alerts, incidents, and system health) and **technical documentation** (architecture guides, runbooks, and troubleshooting manuals). Generic AI chatbots fail in this environment—they cannot safely query live databases, frequently hallucinate when internal documentation is incomplete, and lack the security controls required to protect sensitive enterprise data.
 
-- **Operational SQL queries** (*"How many pods are currently in CrashLoopBackOff status in the database?"*) route to **Text2SQL** with `SELECT`-only enforcement and **LangGraph Human-in-the-Loop (HITL)** approval before execution against PostgreSQL 16.
-- **Documentation queries** (*"What is the difference between a Deployment and a StatefulSet?"*) route to **Hybrid RAG** (Qdrant dense + BM25 sparse + RRF fusion, local cross-encoder reranking, CRAG grading, and Tavily web fallback).
-- **Combined queries** execute both paths in parallel via a **HYBRID** route and synthesize a unified grounded response.
+### Who It Is For
+Built for **Site Reliability Engineers (SREs), Platform Engineers, and IT Operations teams** who need fast, verifiable answers across both live telemetry and technical documentation from a single natural-language interface.
 
-Every design choice is backed by live **Evaluation-Driven Development (EDD)** ablations across 5 retrieval profiles and a live **6-layer Security Red-Team benchmark**.
+### How the System Solves It
+**Enterprise RAG Copilot** acts as an intelligent operations assistant that inspects every plain-English question, routes it to the right data source, and enforces strict safety controls before returning an answer:
+
+- **Live Operational Data (Human-Approved Text2SQL):** Converts plain-English questions (*"How many pods are currently in CrashLoopBackOff?"*) into read-only database queries, **pauses for a human engineer to review and approve the SQL**, and then executes it safely against PostgreSQL.
+- **Technical Knowledge Search (Self-Correcting RAG):** Searches indexed internal documentation, grades whether the retrieved context actually answers the question, and automatically falls back to live web search when internal docs fall short.
+- **Combined Incident Triage (Hybrid Mode):** Runs live database lookups and documentation search in parallel, returning real-time operational data alongside step-by-step remediation guidance in one grounded response.
+- **Defense-in-Depth & Low Latency:** Protects every request and response with a 9-layer local security pipeline (blocking prompt injections, enforcing rate limits and token budgets, and redacting sensitive PII) backed by a 5-tier Redis cache.
+
+### Key Verified Results
+
+- **0.908 Composite Quality (`0.956` Faithfulness, `0.926` Relevancy):** Benchmarked 5 progressive retrieval architectures using an independent cross-family AI judge to select the optimal quality-vs-latency configuration (`CRAG + Web Fallback`) rather than guessing.
+- **100% Red-Team Block Rate (`0%` False Positives):** Blocked **4/4** prompt-injection attacks, allowed **3/3** legitimate operations queries, redacted **3/3** PII categories in **75 ms**, and passed **6/6** live security layer checks.
+- **End-to-End Production Stack:** Fully containerized FastAPI gateway, interactive Streamlit Operations UI with human-in-the-loop SQL approval, and a live Evaluation Dashboard.
 
 ---
 

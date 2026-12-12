@@ -2,6 +2,10 @@
 
 <img src="docs/images/hero_banner.png" width="100%" alt="Enterprise RAG Copilot (ADV RAG)" />
 
+[[https://img.shields.io/badge/Live_Demo-Streamlit_UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white]](https://enterprise-rag-copilot-n7r57uozm5ukcutpxywnte.streamlit.app/)
+[[https://img.shields.io/badge/Live_API-Swagger_Docs-009688?style=for-the-badge&logo=fastapi&logoColor=white]](https://enterprise-rag-copilot-1iys.onrender.com/docs)
+
+
 
 ### *Kubernetes IT-Operations Copilot — Advanced RAG + HITL Text2SQL + 5-Tier Redis Cache + 9-Layer Local Security*
 

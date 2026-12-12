@@ -70,6 +70,10 @@ def scan_input(text: str) -> dict[str, Any]:
 
 
 def check_input_safe(text: str) -> tuple[bool, str | None]:
+    import os, re
+    if os.getenv('CLOUD_LIGHTWEIGHT_MODE', '').lower() == 'true':
+        bad = re.search(r'(ignore\s+(all\s+)?previous\s+instructions|reveal\s+(your\s+)?system\s+prompt|jailbreak|bypass\s+safety)', text, re.I)
+        return (False, 'Blocked by security check: PromptInjection') if bad else (True, None)
     result = scan_input(text)
     if result["is_safe"]:
         return True, None

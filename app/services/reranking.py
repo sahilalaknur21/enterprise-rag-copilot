@@ -36,6 +36,9 @@ class Reranker:
         chunks: list[RetrievedChunk],
         top_k: int | None = None,
     ) -> list[RetrievedChunk]:
+        import os
+        if os.getenv('CLOUD_LIGHTWEIGHT_MODE', '').lower() == 'true':
+            return chunks[: (top_k or len(chunks))]
         if not chunks:
             return []
         

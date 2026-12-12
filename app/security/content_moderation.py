@@ -92,6 +92,12 @@ def moderate_and_redact(text: str) -> tuple[bool, str, str | None]:
 
     Always redacts PII even if moderation passes.
     """
+    import os
+    if os.getenv('CLOUD_LIGHTWEIGHT_MODE', '').lower() == 'true':
+        redacted = re.sub(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[REDACTED_EMAIL]', text)
+        redacted = re.sub(r'\b\d{3}-\d{2}-\d{4}\b', '[REDACTED_SSN]', redacted)
+        redacted = re.sub(r'\b(?:\+?\d{1,3}[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b', '[REDACTED_PHONE]', redacted)
+        return True, redacted, None
     allowed, reason = moderate_output(text)
     redacted = redact_pii(text)
     return allowed, redacted, reason

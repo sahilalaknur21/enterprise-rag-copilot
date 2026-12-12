@@ -1286,7 +1286,11 @@ def main() -> None:
         initial_sidebar_state="expanded",
     )
 
-    default_url = "http://localhost:8000"
+    default_url = os.getenv("API_BASE_URL", "http://localhost:8000")
+    try:
+        default_url = st.secrets.get("API_BASE_URL", default_url)
+    except Exception:
+        pass
     base_url = _sidebar(default_url)
 
     # Detect lesson features (cached 60 s)

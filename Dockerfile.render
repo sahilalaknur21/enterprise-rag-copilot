@@ -1,0 +1,32 @@
+FROM python:3.12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        curl ca-certificates tar \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -L https://github.com/qdrant/qdrant/releases/download/v1.17.0/qdrant-x86_64-unknown-linux-gnu.tar.gz \
+        -o /tmp/qdrant.tar.gz \
+    && tar -xzf /tmp/qdrant.tar.gz -C /usr/local/bin \
+    && chmod +x /usr/local/bin/qdrant \
+    && rm /tmp/qdrant.tar.gz
+
+WORKDIR /app
+
+COPY requirements-render.txt ./
+RUN pip install --no-cache-dir -r requirements-render.txt
+
+COPY app/ ./app/
+COPY scripts/restore_qdrant.py scripts/start_render.sh ./scripts/
+COPY seed/qdrant_part_*.json.gz ./seed/
+
+RUN chmod +x /app/scripts/start_render.sh
+
+ENV PYTHONPATH=/app \
+    QDRANT_URL=http://127.0.0.1:6333 \
+    CLOUD_LIGHTWEIGHT_MODE=true \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+EXPOSE 8000
+
+CMD ["bash", "scripts/start_render.sh"]
